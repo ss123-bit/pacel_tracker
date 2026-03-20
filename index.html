@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evri Parcel Tracker</title>
+  <meta name="description" content="Track your Evri parcel quickly and easily. Enter your tracking number to see the latest delivery status." />
+
+  <!-- Prevent search engines from indexing (optional — remove if you want the site indexed) -->
+  <!-- <meta name="robots" content="noindex,nofollow" /> -->
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Favicon using an SVG data URL (no extra file needed) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>" />
+</head>
+<body>
+
+  <header>
+    <!-- Package icon -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+         stroke-linejoin="round" aria-hidden="true">
+      <path d="M16.5 9.4 7.55 4.24"/>
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+      <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+      <line x1="12" y1="22.08" x2="12" y2="12"/>
+    </svg>
+    <div>
+      <h1>Evri Parcel Tracker</h1>
+      <span>Powered by evri.com</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2 class="card-title">Track your parcel</h2>
+      <p class="card-subtitle">
+        Enter your Evri tracking number below and press <strong>Track</strong>
+        to view the latest delivery status on Evri's website.
+      </p>
+
+      <form id="tracker-form" novalidate>
+        <div class="form-group">
+          <label for="tracking-number">Tracking number</label>
+          <input
+            type="text"
+            id="tracking-number"
+            name="trackingNumber"
+            placeholder="e.g. H038GA0001116311"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            maxlength="30"
+            required
+            aria-describedby="tracking-hint"
+          />
+          <p id="tracking-hint" class="hint">
+            Your Evri tracking number from your delivery email or calling card (typically 16 characters, e.g. H038GA0001116311).
+          </p>
+        </div>
+
+        <button type="submit" id="track-btn" class="btn-track">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="btn-text">
+            <!-- Arrow-right icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-right:6px">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+            Track parcel
+          </span>
+        </button>
+      </form>
+
+      <!-- Result / status message -->
+      <div id="result" role="status" aria-live="polite">
+        <div id="result-inner"></div>
+      </div>
+
+      <!-- Recently tracked numbers -->
+      <section id="recent-section" class="recent-section" aria-label="Recently tracked numbers">
+        <h3>Recently tracked</h3>
+        <div id="recent-list" class="recent-list"></div>
+        <button id="clear-recent" class="clear-recent" type="button">Clear history</button>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>
+      This site is not affiliated with Evri.
+      Tracking data is provided by
+      <a href="https://www.evri.com/track-a-parcel" target="_blank" rel="noopener noreferrer">evri.com</a>.
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
